@@ -1,23 +1,25 @@
 #include <stdio.h>
 #include <string.h>
 
-int main() {
-    char endereco[200];
-    int tamnaho, casa;
+int main () {
+    char rua [100];
+    int casa;
+    size_t tam;
 
-    printf("Digite seu endereço: ");
-    fgets(endereco, sizeof(endereco), stdin);
+    printf("Digite a sua rua: ");
+    fgets(rua, sizeof(rua), stdin);
 
-    tamnaho = strlen(endereco);
+    tam = strlen(rua);
 
-    if(tamnaho > 0 && endereco[tamnaho - 1] == '\n'){
-        endereco[tamnaho - 1] = '\0';
+    if(tam > 0 && rua[tam - 1] == '\n'){
+        rua[tam - 1] = '\0';
     }
 
-    printf("Digite o nuemro da casa: ");
+    printf("diite o seu numero: ");
     scanf("%d", &casa);
 
-    printf("%s, rua %d\n", endereco, casa);
-    
+    printf("Rua %s, numeero %d\n", rua, casa);
+    printf("o nome da rua tem %zu caracteres\n", tam);
+
     return 0;
 }

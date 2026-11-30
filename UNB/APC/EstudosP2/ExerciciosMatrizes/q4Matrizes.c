@@ -6,76 +6,51 @@
 #define linhaC 2
 #define colunaC 2
 
+void lerMatriz (int linhas, int colunas, int matriz[linhas][colunas], char nome){
+    printf("Digite os elementos da matriz %c", nome);
+    for (int i = 0; i < linhas; i++){
+        for(int j = 0; j < colunas; j++){
+            printf("elemento [%d][%d]", i , j);
+            scanf("%d", matriz[i][j]);
+        }
+        printf("\n");
+    }
+    printf("\n");
+}
+
+void exibirMatriz (int linhas, int colunas, int matriz[linhas][colunas], const char nome){
+    printf("matriz %s", nome);
+    for (int i = 0; i < linhas; i++){
+        for (int j = 0; j < colunas; j++){
+            printf("%4d", matriz[i][j]);
+        }
+        printf("\n");
+    }
+}
+
 int main () {
     int matrizA[linhaA][colunaA];
     int matrizB[linhaB][colunaB];
-    int matrizC[linhaC][colunaC];
+    int matrizC[linhaC][linhaC] = 0;
 
-    if(colunaA == linhaB){
-        for(int i = 0; i < linhaA; i++){
-            for(int j = 0; j < colunaA; j++){
-                printf("Digite os elementos da matriz A, elemento [%d][%d]", i, j);
-                scanf("%d", &matrizA[i][j]);
-            }
-        }
-        
-        printf("\n");
-        
-        for(int i = 0; i < linhaB; i++){
-            for(int j = 0; j < colunaB; j++){
-                printf("Digite os elementos da matriz B, elemento [%d][%d]", i, j);
-                scanf("%d", &matrizB[i][j]);
-            }
-        }
-
-        printf("\n");
-
-        for(int i = 0; i < linhaC; i++){
-            for(int j = 0; j < colunaC; j++){
-                matrizC[i][j] = 0;
-            }
-        }
-
-        for(int i = 0; i < linhaA; i++){
-            for(int j = 0; j < colunaB; j++){
-                for(int k = 0; k < colunaA; k++){
-                    matrizC[i][j] += matrizA[i][k] * matrizB[k][j];
-                }
-            }
-        }
-
-        printf("Matriz A (2x3): \n");
-        for(int i = 0; i < linhaA; i++){
-            for(int j = 0; j < colunaA; j++){
-                printf("%5d", matrizA[i][j]);
-            }
-            printf("\n");
-        }
-        
-        printf("\n");
-        
-        printf("Matriz B (3x2): \n");
-        for(int i = 0; i < linhaB; i++){
-            for(int j = 0; j < colunaB; j++){
-                printf("%5d", matrizB[i][j]);
-            }
-            printf("\n");
-        }         
-        
-        printf("\n");
-        
-        printf("Matriz C = A x B (2x2): \n");
-        for(int i = 0; i < linhaC; i++){
-            for(int j = 0; j < colunaC; j++){
-                printf("%5d", matrizC[i][j]);
-            }
-            printf("\n");
-        }   
+    if(colunaA != linhaA){
+        printf("Não foi possivel multiplicar\n");
     }
-
     else{
-        printf("Erro, não foi possivel multiplicar a matriz");
+            lerMatriz(linhaA, colunaA, matrizA, "A");
+        lerMatriz(linhaB, colunaB, matrizB, "B");
+
+        for(int i = 0; i < colunaA; i++){
+            for(int j = 0;j < linhaB; j++){
+                for(int k = 0; k < linhaA; k++){
+                    matrizC[i][j] += matrizA[i][k] * matrizB[k][j];
+            }
+        }
     }
 
+        exibirMatriz(linhaA, colunaA, matrizA, "Matriz A (2x3)");
+        exibirMatriz(linhaB, colunaB, matrizB, "Matriz B: (3x2)");
+        exibirMatriz(linhaC, colunaC, matrizC, "Matriz C = A x B (2x2)");
+    }
     return 0;
 }
